@@ -23,4 +23,20 @@
     }
   });
   window.matchMedia('(min-width: 961px)').addEventListener('change', close);
+
+  // Services dropdown: the caret button opens it on touch devices and for keyboard users.
+  const dd = menu.querySelector('.nav-dd');
+  if (dd) {
+    const btn = dd.querySelector('.nav-dd-btn');
+    const setDd = open => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', event => { event.stopPropagation(); setDd(!dd.classList.contains('open')); });
+    document.addEventListener('click', event => { if (!dd.contains(event.target)) setDd(false); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && (dd.classList.contains('open') || dd.matches(':hover, :focus-within'))) {
+        setDd(false); dd.classList.add('dismissed'); btn.focus();
+      }
+    });
+    ['mouseleave', 'focusout'].forEach(type => dd.addEventListener(type, () => dd.classList.remove('dismissed')));
+    window.matchMedia('(min-width: 961px)').addEventListener('change', () => setDd(false));
+  }
 })();

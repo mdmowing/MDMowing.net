@@ -1316,3 +1316,28 @@ picture { display: contents; }
 .service-photos figcaption { margin-top: .6rem; font-size: .875rem; line-height: 1.55; color: var(--moss); }
 @media (max-width: 560px) { .service-photos { grid-template-columns: 1fr; } }
 mark.marcus-todo { background: #ffe9a8; color: #5a4300; padding: .05em .35em; border-radius: 2px; font-weight: 600; }
+
+/* Services dropdown */
+.nav-dd { position: relative; display: flex; align-items: center; gap: .15rem; }
+.nav-dd-btn { background: none; border: 0; padding: .4rem .35rem; cursor: pointer; display: inline-flex; align-items: center; }
+.nav-dd-btn::after { content: ""; width: .42rem; height: .42rem; border-right: 2px solid var(--moss); border-bottom: 2px solid var(--moss); transform: rotate(45deg) translateY(-2px); transition: transform .2s ease; }
+.nav-dd-btn[aria-expanded="true"]::after { transform: rotate(225deg) translateY(-2px); }
+.nav-dd-menu { list-style: none; margin: 0; padding: .5rem 0; display: none; }
+.nav-dd-menu a { display: block; white-space: nowrap; text-transform: none; letter-spacing: .02em; font-size: .92rem; font-weight: 500; padding: .55rem 1.25rem; }
+.nav-dd-menu a:hover, .nav-dd-menu a:focus-visible { background: var(--bg-deep); }
+.nav-dd.open .nav-dd-menu { display: block; }
+@media (min-width: 961px) {
+  .nav-menu a { white-space: nowrap; }
+  .nav-dd-menu { position: absolute; top: 100%; left: -1rem; min-width: 16rem; background: var(--bg); border: 1px solid var(--hairline); box-shadow: 0 10px 28px rgba(30,92,58,.12); z-index: 60; margin-top: .35rem; }
+  .nav-dd-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -.45rem; height: .45rem; }
+  .nav-dd:hover .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu { display: block; }
+}
+@media (max-width: 960px) {
+  .nav-dd { flex-wrap: wrap; width: 100%; }
+  .nav-dd-link { flex: 1 1 0; min-width: 0; width: auto; }
+  .nav-dd-menu { flex-basis: 100%; }
+  .nav-dd-btn { margin-left: auto; padding: .6rem .75rem; }
+  .nav-dd-menu { width: 100%; padding: .25rem 0 .25rem 1rem; border-left: 2px solid var(--hairline); margin: .4rem 0 0 .25rem; }
+  .nav-dd-menu a { padding: .6rem .5rem; }
+}
+.nav-dd.dismissed .nav-dd-menu { display: none !important; }
