@@ -1341,3 +1341,16 @@ mark.marcus-todo { background: #ffe9a8; color: #5a4300; padding: .05em .35em; bo
   .nav-dd-menu a { padding: .6rem .5rem; }
 }
 .nav-dd.dismissed .nav-dd-menu { display: none !important; }
+
+/* Hero with three side-by-side photos (Garden bed care).
+   Desktop: the photos fill the hero behind the text. Phone: the text sits on a dark panel and the photos
+   run as a row of three underneath, so all three stay visible. */
+.hero-collage { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--forest); }
+.hero-collage img { min-width: 0; }
+@media (max-width: 760px) {
+  .hero-with-collage { flex-direction: column; align-items: stretch; min-height: 0; background: #1B3B2B; }
+  .hero-with-collage .hero-overlay { display: none; }
+  .hero-with-collage .hero-bg { position: static; order: 2; aspect-ratio: 9 / 5; height: auto; }
+  .hero-with-collage .hero-text { order: 1; padding-bottom: 2rem; }
+}
+
