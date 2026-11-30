@@ -51,7 +51,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://mdmowing.net/retaining-walls/</loc>
+    <loc>https://mdmowing.net/hardscape/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66,17 +66,12 @@
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://mdmowing.net/bed-shaping/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://mdmowing.net/edging/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://mdmowing.net/mulching/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mdmowing.net/garden-bed-care/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -10,6 +10,38 @@
   status = 301
   force = true
 
+# Old service pages that were merged into Garden bed care.
+[[redirects]]
+  from = "/bed-shaping"
+  to = "/garden-bed-care/"
+  status = 301
+
+[[redirects]]
+  from = "/bed-shaping/*"
+  to = "/garden-bed-care/"
+  status = 301
+
+[[redirects]]
+  from = "/edging"
+  to = "/garden-bed-care/"
+  status = 301
+
+[[redirects]]
+  from = "/edging/*"
+  to = "/garden-bed-care/"
+  status = 301
+
+# Old retaining walls page, now Hardscape.
+[[redirects]]
+  from = "/retaining-walls"
+  to = "/hardscape/"
+  status = 301
+
+[[redirects]]
+  from = "/retaining-walls/*"
+  to = "/hardscape/"
+  status = 301
+
 # ─── Security headers ────────────────────────────────────────────────────────
 [[headers]]
   for = "/*"
