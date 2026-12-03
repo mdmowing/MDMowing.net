@@ -19,7 +19,8 @@
     if (otherText) { otherText.required = on; if (!on) otherText.value = ''; }
   }
   function selectService(value) {
-    String(value || '').split(',').map(v => v.trim()).forEach(v => {
+    const aliases = { 'Leaf Cleanup (next fall)': 'Property Cleanup' };
+    String(value || '').split(',').map(v => aliases[v.trim()] || v.trim()).forEach(v => {
       const box = boxes().find(b => b.value === v);
       if (box) box.checked = true;
     });
