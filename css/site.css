@@ -1394,3 +1394,24 @@ mark.marcus-todo { background: #ffe9a8; color: #5a4300; padding: .05em .35em; bo
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 560px) { .step-actions .btn { min-width: 0; flex: 1; } }
 
+/* Quote form: optional size questions (picture cards with ranges) for the services picked in step 1 */
+.size-block { display: flex; flex-direction: column; gap: 1.5rem; margin-top: .5rem; padding-top: 1.25rem; border-top: 1px solid var(--hairline); }
+.size-block[hidden], .size-field[hidden] { display: none; }
+.size-title { margin: 0; font-family: var(--ff-serif); font-weight: 400; font-size: 1.15rem; color: var(--forest); }
+.size-title span { font-family: var(--ff-sans); font-size: .85rem; color: var(--moss); }
+.size-field { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: .75rem; }
+.size-field legend { padding: 0; margin-bottom: .6rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+.service-grid.size-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.size-card .service-card-name { padding: .4rem .45rem .55rem; font-size: .85rem; text-align: center; }
+.size-card .service-card-name small { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 400; color: var(--moss); line-height: 1.25; }
+.size-card .service-card-body img { padding: .1rem; }
+.quote-form .size-unsure { display: inline-flex; align-items: center; gap: .5rem; margin: 0; letter-spacing: 0; text-transform: none; font-size: .9rem; color: var(--moss); cursor: pointer; align-self: flex-start; }
+.quote-form .size-unsure input { width: auto; padding: 0; border: 0; accent-color: var(--green); }
+@media (max-width: 560px) { .service-grid.size-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Quote form: home or commercial property */
+.quote-form .ptype-picker { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-direction: column; gap: .5rem; }
+.service-grid.ptype-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ptype-card .service-card-name { text-align: center; }
+.ptype-card .service-card-body img { aspect-ratio: 16 / 6; object-fit: contain; }
+

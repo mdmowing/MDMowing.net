@@ -84,9 +84,17 @@
         </ol>
         <section class="form-step" data-step="1" aria-labelledby="step1-title">
         <h2 class="form-step-title" id="step1-title" tabindex="-1">What do you need?</h2>
+        <fieldset class="ptype-picker">
+          <legend class="sr-only">Type of property</legend>
+          <p class="step-hint">What kind of property is it?</p>
+          <div class="service-grid ptype-grid">
+            <label class="service-card ptype-card"><input type="radio" name="ptype" value="Residential" checked><span class="service-card-body"><img src="images/svc/prop-residential.svg" alt="" width="160" height="120" decoding="async"><span class="service-card-name">Home</span></span></label>
+            <label class="service-card ptype-card"><input type="radio" name="ptype" value="Commercial"><span class="service-card-body"><img src="images/svc/prop-commercial.svg" alt="" width="160" height="120" decoding="async"><span class="service-card-name">Business or commercial property</span></span></label>
+          </div>
+        </fieldset>
         <fieldset class="service-picker">
           <legend class="sr-only">Services, pick all that apply</legend>
-          <p class="step-hint">Pick all that apply.</p>
+          <p class="step-hint">What do you need? Pick all that apply.</p>
           <div class="service-grid">
             <label class="service-card"><input type="checkbox" name="service" value="Lawn Maintenance"><span class="service-card-body"><img src="images/svc/lawn.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Lawn care</span></span></label>
             <label class="service-card"><input type="checkbox" name="service" value="Snow Removal"><span class="service-card-body"><img src="images/svc/snow.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Snow removal</span></span></label>
@@ -134,6 +142,69 @@
         <div class="field">
           <label for="town">Town or ZIP *</label>
           <input type="text" id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lake Forest" required maxlength="100" />
+        </div>
+        <div class="size-block" id="sizeBlock" hidden>
+          <h3 class="size-title">A rough size helps us quote<span> Optional. A guess is fine.</span></h3>
+          <fieldset class="size-field" data-for="Lawn Maintenance" hidden>
+            <legend data-res="Lawn care: how big is the lawn?" data-com="Lawn care: how big are the grounds?">Lawn care: how big is the lawn?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-lawn-1.svg" data-com-img="images/svc/size-lawn-com-1.svg" data-res-range="under 5,000 sq ft" data-com-range="under 0.5 acre"><input type="radio" name="size_lawn" value="Small (under 5,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(under 5,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-lawn-2.svg" data-com-img="images/svc/size-lawn-com-2.svg" data-res-range="5,000–10,000 sq ft" data-com-range="0.5–1 acre"><input type="radio" name="size_lawn" value="Medium (5,000–10,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(5,000–10,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-lawn-3.svg" data-com-img="images/svc/size-lawn-com-3.svg" data-res-range="10,000–20,000 sq ft" data-com-range="1–3 acres"><input type="radio" name="size_lawn" value="Large (10,000–20,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(10,000–20,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-lawn-4.svg" data-com-img="images/svc/size-lawn-com-4.svg" data-res-range="over 20,000 sq ft" data-com-range="over 3 acres"><input type="radio" name="size_lawn" value="XL (over 20,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(over 20,000 sq ft)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_lawn" value="" checked><span>Not sure</span></label>
+          </fieldset>
+          <fieldset class="size-field" data-for="Snow Removal" hidden>
+            <legend data-res="Snow removal: how big is the driveway?" data-com="Snow removal: how big is the parking lot?">Snow removal: how big is the driveway?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-driveway-1.svg" data-com-img="images/svc/size-driveway-com-1.svg" data-res-range="1-car" data-com-range="up to 10 spaces"><input type="radio" name="size_snow" value="Small (1-car)"><span class="service-card-body"><img src="images/svc/size-driveway-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(1-car)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-driveway-2.svg" data-com-img="images/svc/size-driveway-com-2.svg" data-res-range="2-car" data-com-range="10–30 spaces"><input type="radio" name="size_snow" value="Medium (2-car)"><span class="service-card-body"><img src="images/svc/size-driveway-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(2-car)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-driveway-3.svg" data-com-img="images/svc/size-driveway-com-3.svg" data-res-range="3-car" data-com-range="30–75 spaces"><input type="radio" name="size_snow" value="Large (3-car)"><span class="service-card-body"><img src="images/svc/size-driveway-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(3-car)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-driveway-4.svg" data-com-img="images/svc/size-driveway-com-4.svg" data-res-range="4-car or longer" data-com-range="over 75 spaces"><input type="radio" name="size_snow" value="XL (4-car or longer)"><span class="service-card-body"><img src="images/svc/size-driveway-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(4-car or longer)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_snow" value="" checked><span>Not sure</span></label>
+          </fieldset>
+          <fieldset class="size-field" data-for="Property Cleanup" hidden>
+            <legend data-res="Property cleanup: how big is the property?" data-com="Property cleanup: how big are the grounds?">Property cleanup: how big is the property?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-lawn-1.svg" data-com-img="images/svc/size-lawn-com-1.svg" data-res-range="under 5,000 sq ft" data-com-range="under 0.5 acre"><input type="radio" name="size_cleanup" value="Small (under 5,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(under 5,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-lawn-2.svg" data-com-img="images/svc/size-lawn-com-2.svg" data-res-range="5,000–10,000 sq ft" data-com-range="0.5–1 acre"><input type="radio" name="size_cleanup" value="Medium (5,000–10,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(5,000–10,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-lawn-3.svg" data-com-img="images/svc/size-lawn-com-3.svg" data-res-range="10,000–20,000 sq ft" data-com-range="1–3 acres"><input type="radio" name="size_cleanup" value="Large (10,000–20,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(10,000–20,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-lawn-4.svg" data-com-img="images/svc/size-lawn-com-4.svg" data-res-range="over 20,000 sq ft" data-com-range="over 3 acres"><input type="radio" name="size_cleanup" value="XL (over 20,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-lawn-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(over 20,000 sq ft)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_cleanup" value="" checked><span>Not sure</span></label>
+          </fieldset>
+          <fieldset class="size-field" data-for="Hardscape" hidden>
+            <legend data-res="Hardscape: how big is the project?" data-com="Hardscape: how big is the project?">Hardscape: how big is the project?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-hardscape-1.svg" data-com-img="images/svc/size-hardscape-com-1.svg" data-res-range="under 100 sq ft" data-com-range="under 500 sq ft"><input type="radio" name="size_hardscape" value="Small (under 100 sq ft)"><span class="service-card-body"><img src="images/svc/size-hardscape-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(under 100 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-hardscape-2.svg" data-com-img="images/svc/size-hardscape-com-2.svg" data-res-range="100–300 sq ft" data-com-range="500–1,500 sq ft"><input type="radio" name="size_hardscape" value="Medium (100–300 sq ft)"><span class="service-card-body"><img src="images/svc/size-hardscape-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(100–300 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-hardscape-3.svg" data-com-img="images/svc/size-hardscape-com-3.svg" data-res-range="300–600 sq ft" data-com-range="1,500–3,000 sq ft"><input type="radio" name="size_hardscape" value="Large (300–600 sq ft)"><span class="service-card-body"><img src="images/svc/size-hardscape-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(300–600 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-hardscape-4.svg" data-com-img="images/svc/size-hardscape-com-4.svg" data-res-range="over 600 sq ft" data-com-range="over 3,000 sq ft"><input type="radio" name="size_hardscape" value="XL (over 600 sq ft)"><span class="service-card-body"><img src="images/svc/size-hardscape-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(over 600 sq ft)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_hardscape" value="" checked><span>Not sure</span></label>
+          </fieldset>
+          <fieldset class="size-field" data-for="Garden Bed Care" hidden>
+            <legend data-res="Garden bed care: how long are the beds?" data-com="Garden bed care: how long are the beds?">Garden bed care: how long are the beds?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-bed-1.svg" data-com-img="images/svc/size-bed-com-1.svg" data-res-range="under 50 ft" data-com-range="under 200 ft"><input type="radio" name="size_garden" value="Small (under 50 ft)"><span class="service-card-body"><img src="images/svc/size-bed-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(under 50 ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-bed-2.svg" data-com-img="images/svc/size-bed-com-2.svg" data-res-range="50–150 ft" data-com-range="200–500 ft"><input type="radio" name="size_garden" value="Medium (50–150 ft)"><span class="service-card-body"><img src="images/svc/size-bed-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(50–150 ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-bed-3.svg" data-com-img="images/svc/size-bed-com-3.svg" data-res-range="150–300 ft" data-com-range="500–1,000 ft"><input type="radio" name="size_garden" value="Large (150–300 ft)"><span class="service-card-body"><img src="images/svc/size-bed-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(150–300 ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-bed-4.svg" data-com-img="images/svc/size-bed-com-4.svg" data-res-range="over 300 ft" data-com-range="over 1,000 ft"><input type="radio" name="size_garden" value="XL (over 300 ft)"><span class="service-card-body"><img src="images/svc/size-bed-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(over 300 ft)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_garden" value="" checked><span>Not sure</span></label>
+          </fieldset>
+          <fieldset class="size-field" data-for="Mulching" hidden>
+            <legend data-res="Mulching: how big are the beds?" data-com="Mulching: how big are the beds?">Mulching: how big are the beds?</legend>
+            <div class="service-grid size-grid">
+              <label class="service-card size-card" data-name="Small" data-res-img="images/svc/size-bed-1.svg" data-com-img="images/svc/size-bed-com-1.svg" data-res-range="under 200 sq ft" data-com-range="under 1,000 sq ft"><input type="radio" name="size_mulch" value="Small (under 200 sq ft)"><span class="service-card-body"><img src="images/svc/size-bed-1.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Small<small>(under 200 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Medium" data-res-img="images/svc/size-bed-2.svg" data-com-img="images/svc/size-bed-com-2.svg" data-res-range="200–500 sq ft" data-com-range="1,000–3,000 sq ft"><input type="radio" name="size_mulch" value="Medium (200–500 sq ft)"><span class="service-card-body"><img src="images/svc/size-bed-2.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Medium<small>(200–500 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="Large" data-res-img="images/svc/size-bed-3.svg" data-com-img="images/svc/size-bed-com-3.svg" data-res-range="500–1,000 sq ft" data-com-range="3,000–6,000 sq ft"><input type="radio" name="size_mulch" value="Large (500–1,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-bed-3.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Large<small>(500–1,000 sq ft)</small></span></span></label>
+              <label class="service-card size-card" data-name="XL" data-res-img="images/svc/size-bed-4.svg" data-com-img="images/svc/size-bed-com-4.svg" data-res-range="over 1,000 sq ft" data-com-range="over 6,000 sq ft"><input type="radio" name="size_mulch" value="XL (over 1,000 sq ft)"><span class="service-card-body"><img src="images/svc/size-bed-4.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">XL<small>(over 1,000 sq ft)</small></span></span></label>
+            </div>
+            <label class="size-unsure"><input type="radio" name="size_mulch" value="" checked><span>Not sure</span></label>
+          </fieldset>
         </div>
         <div class="step-actions"><button type="button" class="step-back" data-back>Back</button><button type="submit" class="btn">Request a quote</button></div>
         </section>

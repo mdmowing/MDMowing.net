@@ -32,6 +32,56 @@
     boxes()[0].setCustomValidity('');
     if (otherBox() && otherBox().checked && otherText && document.activeElement === otherBox()) otherText.focus({ preventScroll: true });
   }));
+  // Size questions show only for the services picked in step 1. Answers go into the notes text, so the
+  // email template and its parameter names stay exactly as they were.
+  const sizeBlock = document.getElementById('sizeBlock');
+  const sizeFields = [...form.querySelectorAll('.size-field')];
+  function syncSizes() {
+    const picked = chosen().map(box => box.value);
+    let any = false;
+    sizeFields.forEach(f => { const on = picked.includes(f.dataset.for); f.hidden = !on; if (on) any = true; });
+    if (sizeBlock) sizeBlock.hidden = !any;
+  }
+  const SIZE_LABELS = {
+    'Lawn Maintenance': ['size_lawn', 'Lawn care, lawn size'],
+    'Snow Removal': ['size_snow', 'Snow removal, driveway'],
+    'Property Cleanup': ['size_cleanup', 'Property cleanup, property size'],
+    'Hardscape': ['size_hardscape', 'Hardscape, project size'],
+    'Garden Bed Care': ['size_garden', 'Garden bed care, bed length'],
+    'Mulching': ['size_mulch', 'Mulching, bed size'],
+  };
+  function sizeLines() {
+    const lines = [];
+    chosen().forEach(box => {
+      const entry = SIZE_LABELS[box.value];
+      if (!entry) return;
+      const r = form.querySelector(`input[name="${entry[0]}"]:checked`);
+      const label = propType() === 'Commercial' ? entry[1].replace('driveway', 'parking lot').replace('lawn size', 'grounds').replace('property size', 'grounds') : entry[1];
+      if (r && r.value) lines.push(`${label}: ${r.value}`);
+    });
+    return lines;
+  }
+  // Home vs commercial: swaps the size pictures, ranges and wording.
+  const typeRadios = [...form.querySelectorAll('input[name="ptype"]')];
+  const propType = () => { const r = typeRadios.find(x => x.checked); return r ? r.value : 'Residential'; };
+  function applyType() {
+    const com = propType() === 'Commercial';
+    form.querySelectorAll('.size-card').forEach(card => {
+      const range = com ? card.dataset.comRange : card.dataset.resRange;
+      const img = card.querySelector('img'); const small = card.querySelector('small'); const input = card.querySelector('input');
+      img.src = com ? card.dataset.comImg : card.dataset.resImg;
+      small.textContent = `(${range})`;
+      input.value = `${card.dataset.name} (${range})`;
+    });
+    form.querySelectorAll('.size-field legend').forEach(l => { l.textContent = com ? l.dataset.com : l.dataset.res; });
+  }
+  typeRadios.forEach(r => r.addEventListener('change', applyType));
+  const typeParam = (new URLSearchParams(window.location.search).get('type') || '').toLowerCase();
+  if (typeParam === 'commercial') { const c = typeRadios.find(x => x.value === 'Commercial'); if (c) c.checked = true; }
+  applyType();
+  boxes().forEach(box => box.addEventListener('change', syncSizes));
+  syncSizes();
+
   // Three steps: service, details, location.
   const steps = [...form.querySelectorAll('.form-step')];
   const crumbs = [...form.querySelectorAll('.form-progress li')];
@@ -126,7 +176,7 @@
       address: [field('address').value.trim(), town].filter(Boolean).join(', '),
       service, town,
       // Include service and town in the message for older templates too.
-      message: `Service: ${service}\nTown or ZIP: ${town}\n\n${field('message').value.trim()}`,
+      message: `Service: ${service}\nProperty type: ${propType()}\nTown or ZIP: ${town}\n\n${sizeLines().length ? 'Size details:\n- ' + sizeLines().join('\n- ') + '\n\n' : ''}${field('message').value.trim()}`,
       time: new Date().toLocaleString('en-US', {
         timeZone: 'America/Chicago', dateStyle: 'medium', timeStyle: 'short'
       }) + ' Central',
