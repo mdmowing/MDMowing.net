@@ -77,48 +77,66 @@
         </div>
       </div>
       <form class="quote-form" id="contactForm">
-        <div class="row">
-          <div class="field">
-            <label for="service">Service needed *</label>
-            <select id="service" name="service" required>
-              <option value="">Choose a service</option>
-              <option value="Snow Removal">Snow removal</option>
-              <option value="Leaf Cleanup (next fall)">Leaf cleanup (next fall)</option>
-              <option value="Lawn Maintenance">Lawn maintenance</option>
-              <option value="Hardscape">Hardscape (walls, patios, steps, walkways)</option>
-              <option value="Garden Bed Care">Garden bed care &amp; edging</option>
-              <option value="Mulching">Mulching</option>
-              <option value="Other">Other landscaping</option>
-            </select>
+        <ol class="form-progress" aria-label="Quote request steps">
+          <li class="is-current" data-for="1"><span class="bar"></span><span class="lbl">Service</span></li>
+          <li data-for="2"><span class="bar"></span><span class="lbl">Details</span></li>
+          <li data-for="3"><span class="bar"></span><span class="lbl">Location</span></li>
+        </ol>
+        <section class="form-step" data-step="1" aria-labelledby="step1-title">
+        <h2 class="form-step-title" id="step1-title" tabindex="-1">What do you need?</h2>
+        <fieldset class="service-picker">
+          <legend class="sr-only">Services, pick all that apply</legend>
+          <p class="step-hint">Pick all that apply.</p>
+          <div class="service-grid">
+            <label class="service-card"><input type="checkbox" name="service" value="Lawn Maintenance"><span class="service-card-body"><img src="images/svc/lawn.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Lawn care</span></span></label>
+            <label class="service-card"><input type="checkbox" name="service" value="Snow Removal"><span class="service-card-body"><img src="images/svc/snow.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Snow removal</span></span></label>
+            <label class="service-card"><input type="checkbox" name="service" value="Leaf Cleanup (next fall)"><span class="service-card-body"><img src="images/svc/leaf.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Leaf cleanup (next fall)</span></span></label>
+            <label class="service-card"><input type="checkbox" name="service" value="Hardscape"><span class="service-card-body"><img src="images/svc/hardscape.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Hardscape: walls, patios, steps, walkways</span></span></label>
+            <label class="service-card"><input type="checkbox" name="service" value="Garden Bed Care"><span class="service-card-body"><img src="images/svc/garden.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Garden bed care &amp; edging</span></span></label>
+            <label class="service-card"><input type="checkbox" name="service" value="Mulching"><span class="service-card-body"><img src="images/svc/mulch.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Mulching</span></span></label>
+            <label class="service-card service-card-other"><input type="checkbox" name="service" value="Other"><span class="service-card-body"><img src="images/svc/other.svg" alt="" width="160" height="120" loading="lazy" decoding="async"><span class="service-card-name">Something else</span></span></label>
           </div>
-          <div class="field">
-            <label for="town">Town or ZIP *</label>
-            <input type="text" id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lake Forest" required maxlength="100" />
+          <div class="field" id="otherField" hidden>
+            <label for="otherText">Tell us what you need *</label>
+            <input type="text" id="otherText" name="otherText" maxlength="200" placeholder="e.g. tree planting, drainage, sod" />
           </div>
-        </div>
+        </fieldset>
+        <div class="step-actions"><button type="button" class="btn" data-next disabled>Continue</button></div>
+        </section>
+        <section class="form-step" data-step="2" aria-labelledby="step2-title">
+        <h2 class="form-step-title" id="step2-title" tabindex="-1">How can we reach you?</h2>
         <div class="row">
           <div class="field">
             <label for="name">Name *</label>
             <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" required maxlength="120" />
           </div>
           <div class="field">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required />
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" required />
           </div>
         </div>
         <div class="field">
-          <label for="address">Property address *</label>
-          <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street address" required maxlength="250" />
-        </div>
-        <div class="field">
-          <label for="phone">Phone *</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" required />
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="your@email.com" required />
         </div>
         <div class="field">
           <label for="message">Project notes (optional)</label>
           <textarea id="message" name="message" rows="3" placeholder="Tell us about your property or what you need…"></textarea>
         </div>
-        <button type="submit" class="btn btn-full">Request a quote</button>
+        <div class="step-actions"><button type="button" class="step-back" data-back>Back</button><button type="button" class="btn" data-next>Continue</button></div>
+        </section>
+        <section class="form-step" data-step="3" aria-labelledby="step3-title">
+        <h2 class="form-step-title" id="step3-title" tabindex="-1">Where is the property?</h2>
+        <div class="field">
+          <label for="address">Property address *</label>
+          <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street address" required maxlength="250" />
+        </div>
+        <div class="field">
+          <label for="town">Town or ZIP *</label>
+          <input type="text" id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lake Forest" required maxlength="100" />
+        </div>
+        <div class="step-actions"><button type="button" class="step-back" data-back>Back</button><button type="submit" class="btn">Request a quote</button></div>
+        </section>
         <p class="note" id="formStatus" role="status" aria-live="polite">Required fields are marked *. We'll confirm availability before booking.</p>
         <p class="form-help">We use what you send to reply to your request and plan the work. See our <a href="privacy/index.html">privacy policy</a>.</p>
         <p class="form-help">If the form is unavailable, <a href="tel:8477724803">call (847) 772-4803</a> or <a href="mailto:marcusdan@mdmowing.net">email us</a>.</p>
