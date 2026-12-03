@@ -140,8 +140,30 @@
           <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Street address" required maxlength="250" />
         </div>
         <div class="field">
-          <label for="town">Town or ZIP *</label>
-          <input type="text" id="town" name="town" autocomplete="address-level2" placeholder="e.g. Lake Forest" required maxlength="100" />
+          <label for="town">Town *</label>
+          <select id="town" name="town" autocomplete="address-level2" required>
+            <option value="">Choose your town</option>
+            <option>Lake Forest</option>
+            <option>Highland Park</option>
+            <option>Lake Bluff</option>
+            <option>Libertyville</option>
+            <option>Knollwood</option>
+            <option>Deerfield</option>
+            <option>North Chicago</option>
+            <option>Highwood</option>
+            <option>Waukegan</option>
+            <option>Green Oaks</option>
+            <option>Lincolnshire</option>
+            <option value="Other">Other (type it below)</option>
+          </select>
+        </div>
+        <div class="field" id="townOtherField" hidden>
+          <label for="townOther">Your town or ZIP *</label>
+          <input type="text" id="townOther" name="townOther" maxlength="100" placeholder="e.g. Gurnee or 60031" />
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="company_site">Leave this field empty</label>
+          <input type="text" id="company_site" name="company_site" tabindex="-1" autocomplete="off" />
         </div>
         <div class="size-block" id="sizeBlock" hidden>
           <h3 class="size-title">A rough size helps us quote<span> Optional. A guess is fine.</span></h3>

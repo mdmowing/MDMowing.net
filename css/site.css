@@ -1415,3 +1415,9 @@ mark.marcus-todo { background: #ffe9a8; color: #5a4300; padding: .05em .35em; bo
 .ptype-card .service-card-name { text-align: center; }
 .ptype-card .service-card-body img { aspect-ratio: 16 / 6; object-fit: contain; }
 
+/* Quote form: field only bots fill in (kept off-screen, not display:none, so simple bots still see it) */
+.quote-form .hp-field { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+.quote-form .field select#town { background: var(--bg); border: 1px solid var(--hairline); border-radius: 2px; padding: .95rem 1.1rem; font: inherit; color: var(--ink); width: 100%; }
+.quote-form .field select#town:focus { border-color: var(--forest); outline: none; }
+.quote-form .field[hidden] { display: none; }
+

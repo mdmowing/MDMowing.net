@@ -13,6 +13,17 @@
   const otherBox = () => boxes().find(box => box.value === 'Other');
   const otherField = document.getElementById('otherField');
   const otherText = document.getElementById('otherText');
+  const townOther = document.getElementById('townOther');
+  const townOtherField = document.getElementById('townOtherField');
+  const loadedAt = Date.now();
+  const townValue = () => (field('town').value === 'Other' ? (townOther ? townOther.value.trim() : '') : field('town').value);
+  function syncTown() {
+    const on = field('town').value === 'Other';
+    if (townOtherField) townOtherField.hidden = !on;
+    if (townOther) { townOther.required = on; if (!on) townOther.value = ''; }
+  }
+  field('town').addEventListener('change', syncTown);
+  syncTown();
   function syncOther() {
     const on = !!(otherBox() && otherBox().checked);
     if (otherField) otherField.hidden = !on;
@@ -110,7 +121,7 @@
   }
   function stepValid(i) {
     if (i === 0) return serviceReady();
-    const inputs = [...steps[i].querySelectorAll('input, textarea')];
+    const inputs = [...steps[i].querySelectorAll('input, select, textarea')];
     inputs.forEach(input => {
       if (input.type !== 'checkbox' && typeof input.value === 'string' && input.type !== 'email') input.value = input.value.trim();
       if (input.required) input.setCustomValidity(input.value.trim() ? '' : 'Please complete this field.');
@@ -143,6 +154,10 @@
     event.preventDefault();
     if (sending) return;
     if (current < steps.length - 1) { const next = steps[current].querySelector('[data-next]'); if (next && !next.disabled) next.click(); return; }
+    if (townOther) {
+      townOther.value = townOther.value.trim();
+      townOther.setCustomValidity(townOther.required && !townOther.value ? 'Please tell us your town or ZIP.' : '');
+    }
     ['name', 'email', 'phone', 'town', 'address'].forEach(name => {
       const input = field(name);
       input.value = input.value.trim();
@@ -154,6 +169,12 @@
       otherText.setCustomValidity(otherText.required && !otherText.value ? 'Please tell us what you need.' : '');
     }
     if (!form.reportValidity()) return;
+    // Bot check: a hidden field people never see, and nobody fills three steps in a few seconds.
+    // Bots get the normal thank-you page, and nothing is sent.
+    if (field('company_site').value || Date.now() - loadedAt < 4000) {
+      window.location.assign(new URL('thank-you.html', document.baseURI).href);
+      return;
+    }
     if (!window.emailjs) {
       status.textContent = 'The form could not load. Please call or email us using the links below.';
       status.dataset.state = 'error';
@@ -167,7 +188,7 @@
     status.textContent = 'Sending your quote request…';
     status.dataset.state = 'sending';
     const service = chosen().map(box => box.value === 'Other' ? `Other: ${otherText.value}` : box.value).join(', ');
-    const town = field('town').value;
+    const town = townValue();
     const email = field('email').value;
     const name = field('name').value;
     const params = {
