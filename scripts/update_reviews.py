@@ -108,6 +108,13 @@ def main():
             rf'\g<1>{rating}\g<2>{int(total)}', page)
         if n != 1:
             sys.exit("aggregateRating in the JSON-LD not found")
+        # The rating chip in the home hero shows the same numbers.
+        page, n = re.subn(r'(<a class="hero-rating"[^>]*aria-label=")[^"]*(")',
+                          rf'\g<1>{rating} out of 5 on Google, {int(total)} {noun}. Read the reviews\g<2>', page)
+        page, n2 = re.subn(r'(<span class="hero-rating-text">)[^<]*(</span>)',
+                           rf'\g<1>{rating} on Google · {int(total)} {noun}\g<2>', page)
+        if n != 1 or n2 != 1:
+            sys.exit("hero rating chip not found")
 
     print(f"added to store: {added or 'none'}")
     print("shown on page:  " + ", ".join(r["name"] for r in shown))
