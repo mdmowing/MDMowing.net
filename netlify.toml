@@ -42,6 +42,17 @@
   to = "/hardscape/"
   status = 301
 
+# The quote and thank-you pages now live in their own folders (/quote/, /thank-you/).
+[[redirects]]
+  from = "/quote.html"
+  to = "/quote/"
+  status = 301
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you/"
+  status = 301
+
 # ─── Security headers ────────────────────────────────────────────────────────
 [[headers]]
   for = "/*"

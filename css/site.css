@@ -1119,7 +1119,7 @@ picture { display: contents; }
   grid-template-columns: repeat(3, 1fr);
   gap: 2rem;
 }
-.foot-col h4 {
+.foot-col h3, .foot-col h4 {
   font-size: 0.7rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1445,4 +1445,15 @@ mark.marcus-todo { background: #ffe9a8; color: #5a4300; padding: .05em .35em; bo
   .home-page .hero-lede { font-size: 1rem; margin-bottom: 1.25rem; }
   .home-page .hero-proof { margin-top: 1.1rem; }
 }
+
+/* Home hero: proof strip along the bottom, under a thin line */
+.home-page .hero-proof { margin-top: 1.75rem; padding-top: 1.1rem; border-top: 1px solid rgba(255,255,255,.3); gap: .6rem 2rem; }
+.home-page .hero-rating .hero-g { flex: none; }
+.home-page .hero-why { gap: .4rem 1.75rem; }
+@media (max-width: 560px) {
+  .home-page .hero-proof { margin-top: 1.25rem; padding-top: .9rem; gap: .5rem 1rem; }
+  .home-page .hero-why { flex-direction: column; gap: .35rem; }
+}
+.home-page .hero-rating-text { white-space: nowrap; }
+@media (max-width: 560px) { .home-page .hero-rating { gap: .45rem; font-size: .95rem; } .home-page .hero-stars { font-size: .95rem; letter-spacing: .06em; } .home-page .hero-rating .hero-g { width: 20px; height: 20px; } }
 

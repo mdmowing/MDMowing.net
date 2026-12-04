@@ -172,7 +172,7 @@
     // Bot check: a hidden field people never see, and nobody fills three steps in a few seconds.
     // Bots get the normal thank-you page, and nothing is sent.
     if (field('company_site').value || Date.now() - loadedAt < 4000) {
-      window.location.assign(new URL('thank-you.html', document.baseURI).href);
+      window.location.assign('/thank-you/');
       return;
     }
     if (!window.emailjs) {
@@ -205,7 +205,7 @@
     try {
       window.emailjs.init('p7J8HXntEE-QVw-_u');
       await window.emailjs.send('service_obqb3f8', 'template_02argah', params);
-      window.location.assign(new URL('thank-you.html', document.baseURI).href);
+      window.location.assign('/thank-you/');
     } catch (_) {
       status.textContent = 'Your request was not sent. Please try again, or call or email us below. Your details are still here.';
       status.dataset.state = 'error';

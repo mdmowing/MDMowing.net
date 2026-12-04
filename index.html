@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#1B3B2B" />
   <meta name="description" content="Lawn care, snow removal and landscaping in Lake Forest and nearby North Shore towns. Local, owner-led service. Request a free MD Mowing quote." />
   <link rel="canonical" href="https://mdmowing.net/" />
-  <title>Lawn Care, Snow Removal &amp; Landscaping in Lake Forest | MD Mowing</title>
+  <title>Lawn Care &amp; Landscaping in Lake Forest, IL | MD Mowing</title>
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Lawn Care, Snow Removal &amp; Landscaping in Lake Forest | MD Mowing" />
+  <meta property="og:title" content="Lawn Care &amp; Landscaping in Lake Forest, IL | MD Mowing" />
   <meta property="og:description" content="Residential snow removal, lawn care and landscaping. Local, owner-led landscape care across the North Shore." />
   <meta property="og:url" content="https://mdmowing.net/" />
   <meta property="og:site_name" content="MD Mowing" />
@@ -22,9 +22,11 @@
   <meta name="twitter:image" content="https://mdmowing.net/images/optimized/leaf-cleanup-social.jpg" />
 
 
+  <link rel="preload" as="image" type="image/webp" href="images/optimized/hero-home-1280.webp" imagesrcset="images/optimized/hero-home-800.webp 800w, images/optimized/hero-home-1280.webp 1280w" imagesizes="100vw" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap"></noscript>
 
   <script type="application/ld+json">
   {
@@ -102,7 +104,7 @@
   <link rel="stylesheet" href="css/seasonal.css" />
   <script>
     // Older links to /#contact (bookmarks, profiles) go straight to the quote page.
-    if (location.hash === '#contact') location.replace('quote.html' + location.search);
+    if (location.hash === '#contact') location.replace('/quote/' + location.search);
   </script>
   <!-- Favicons: root /favicon.ico (crawlers request it by default) + sized PNGs -->
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -132,10 +134,10 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-menu" id="navMenu" aria-label="Primary">
-      <a href="index.html" aria-current="page">Home</a>
-      <div class="nav-dd"><a class="nav-dd-link" href="index.html#services">Services</a><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="navDd" aria-label="Show the services menu"></button><ul class="nav-dd-menu" id="navDd"><li><a href="lawn-care/index.html">Lawn care</a></li><li><a href="snow-removal/index.html">Snow removal</a></li><li><a href="leaf-cleanup/index.html">Leaf cleanup</a></li><li><a href="hardscape/index.html">Hardscape</a></li><li><a href="garden-bed-care/index.html">Garden bed care</a></li><li><a href="mulching/index.html">Mulching</a></li></ul></div>
-      <a href="about/index.html">About</a>
-      <a href="quote.html" class="nav-quote">Get a quote</a>
+      <a href="/" aria-current="page">Home</a>
+      <div class="nav-dd"><a class="nav-dd-link" href="/#services">Services</a><button type="button" class="nav-dd-btn" aria-expanded="false" aria-controls="navDd" aria-label="Show the services menu"></button><ul class="nav-dd-menu" id="navDd"><li><a href="/lawn-care/">Lawn care</a></li><li><a href="/snow-removal/">Snow removal</a></li><li><a href="/leaf-cleanup/">Leaf cleanup</a></li><li><a href="/hardscape/">Hardscape</a></li><li><a href="/garden-bed-care/">Garden bed care</a></li><li><a href="/mulching/">Mulching</a></li></ul></div>
+      <a href="/about/">About</a>
+      <a href="/quote/" class="nav-quote">Get a quote</a>
       <a href="tel:8477724803" class="nav-call">(847) 772-4803</a>
     </nav>
     </div>
@@ -145,7 +147,10 @@
   <!-- ================= HERO ================= -->
   <section class="hero" aria-labelledby="hero-headline">
     <div class="hero-bg">
-      <img src="images/IMG_1688.jpeg" alt="Front yard on a Lake Forest property with fresh mowing stripes" width="1600" height="900" fetchpriority="high" />
+      <picture>
+        <source type="image/webp" srcset="images/optimized/hero-home-800.webp 800w, images/optimized/hero-home-1280.webp 1280w" sizes="100vw">
+        <img src="images/optimized/hero-home-1280.jpg" alt="Front yard on a Lake Forest property with fresh mowing stripes" width="1280" height="960" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-text">
@@ -154,12 +159,13 @@
       <p class="hero-slogan">Your Yard, Done Right.</p>
       <p class="hero-lede">Weekly mowing, mulch, snow removal and hardscape. Owned and run by Marcus Dan since 2023.</p>
       <div class="hero-actions">
-        <a href="quote.html" class="btn">Request a free quote</a>
-        <a href="snow-removal/index.html" class="link">Get ready for snow <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/quote/" class="btn">Request a free quote</a>
+        <a href="/snow-removal/" class="link">Get ready for snow <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="hero-proof">
-        <a class="hero-rating" href="#reviews-headline" aria-label="5.0 out of 5 on Google, 16 reviews. Read the reviews"><span class="hero-stars" aria-hidden="true">★★★★★</span><span class="hero-rating-text">5.0 on Google · 16 reviews</span></a>
+        <a class="hero-rating" href="#reviews-headline" aria-label="5.0 out of 5 on Google, 16 reviews. Read the reviews"><svg class="hero-g" viewBox="0 0 48 48" width="22" height="22" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="hero-stars" aria-hidden="true">★★★★★</span><span class="hero-rating-text">5.0 on Google · 16 reviews</span></a>
         <ul class="hero-why" role="list">
+          <li>Free quotes</li>
           <li>We reply to quote requests within 24 hours</li>
         </ul>
       </div>
@@ -227,15 +233,18 @@
   <!-- ================= SNOW CTA ================= -->
   <section class="snow-cta" aria-labelledby="snow-headline">
     <div class="snow-image">
-      <img src="images/snow-removal-hero.jpg" alt="MD Mowing clearing a driveway with a snow blower during a North Shore snowfall" width="1536" height="1024" loading="lazy" />
+      <picture>
+        <source type="image/webp" srcset="images/optimized/snow-hero-800.webp 800w, images/optimized/snow-hero-1280.webp 1280w" sizes="100vw">
+        <img src="images/optimized/snow-hero-1280.jpg" alt="MD Mowing clearing a driveway with a snow blower during a North Shore snowfall" width="1280" height="854" loading="lazy" decoding="async" />
+      </picture>
     </div>
     <div class="snow-text">
       <span class="eyebrow">Winter 2026 · Now booking</span>
       <h2 id="snow-headline">Get on the list <em>before the first storm.</em></h2>
       <p>We clear driveways and walkways at homes in Lake Forest and nearby towns. Contact us before the first snowfall and we'll check availability for your property.</p>
       <div class="snow-actions">
-        <a href="snow-removal/index.html" class="btn">Get ready for snow</a>
-        <a href="quote.html?service=Snow%20Removal" class="link">Request a quote <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/snow-removal/" class="btn">Get ready for snow</a>
+        <a href="/quote/?service=Snow%20Removal" class="link">Request a quote <span class="arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -270,31 +279,31 @@
     </div>
     <div class="services-list">
       <div class="svc svc-open">
-        <div class="svc-name"><a href="snow-removal/index.html">Snow <em>removal</em> <span class="open-tag">Now booking</span></a></div>
-        <div class="svc-desc">We clear driveways and walkways. Contact us before the first snowfall and we'll go over your property, what you want cleared, and whether it fits our route. <a href="snow-removal/index.html">Snow removal details →</a></div>
+        <div class="svc-name"><a href="/snow-removal/">Snow <em>removal</em> <span class="open-tag">Now booking</span></a></div>
+        <div class="svc-desc">We clear driveways and walkways. Contact us before the first snowfall and we'll go over your property, what you want cleared, and whether it fits our route. <a href="/snow-removal/">Snow removal details →</a></div>
       </div>
       <div class="svc svc-booked">
-        <div class="svc-name"><a href="leaf-cleanup/index.html"><s>Leaf <em>removal</em></s> <span class="booked-tag">Fully booked for 2026</span></a></div>
-        <div class="svc-desc">Fall cleanup is fully booked this season. We're taking requests for next fall. <a href="leaf-cleanup/index.html">Leaf cleanup details →</a></div>
+        <div class="svc-name"><a href="/leaf-cleanup/"><s>Leaf <em>removal</em></s> <span class="booked-tag">Fully booked for 2026</span></a></div>
+        <div class="svc-desc">Fall cleanup is fully booked this season. We're taking requests for next fall. <a href="/leaf-cleanup/">Leaf cleanup details →</a></div>
       </div>
       <div class="svc">
-        <div class="svc-name"><a href="lawn-care/index.html">Lawn <em>maintenance</em></a></div>
-        <div class="svc-desc">Weekly or biweekly mowing, April through October. Every visit includes trimming, blow-off and a touch-up along the bed edges. The rate stays the same all season. <a href="lawn-care/index.html">Lawn care details →</a></div>
+        <div class="svc-name"><a href="/lawn-care/">Lawn <em>maintenance</em></a></div>
+        <div class="svc-desc">Weekly or biweekly mowing, April through October. Every visit includes trimming, blow-off and a touch-up along the bed edges. The rate stays the same all season. <a href="/lawn-care/">Lawn care details →</a></div>
       </div>
       <details class="services-more">
         <summary>Garden beds, mulch &amp; hardscape</summary>
         <div class="services-extra">
       <div class="svc">
-        <div class="svc-name"><a href="garden-bed-care/index.html">Garden <em>bed care</em></a></div>
-        <div class="svc-desc">We reshape beds along walks, driveways and foundations. We re-cut the edge, cut a clean edge along driveways, walkways and garden beds, clear out overgrowth, and get the ground ready for mulch or new plants. <a href="garden-bed-care/index.html">Garden bed care details →</a></div>
+        <div class="svc-name"><a href="/garden-bed-care/">Garden <em>bed care</em></a></div>
+        <div class="svc-desc">We reshape beds along walks, driveways and foundations. We re-cut the edge, cut a clean edge along driveways, walkways and garden beds, clear out overgrowth, and get the ground ready for mulch or new plants. <a href="/garden-bed-care/">Garden bed care details →</a></div>
       </div>
       <div class="svc">
-        <div class="svc-name"><a href="mulching/index.html">Mulching</a></div>
-        <div class="svc-desc">We deliver mulch in any color you want, spread it, and rake it out to an even depth. It holds moisture and slows weeds. <a href="mulching/index.html">Mulching details →</a></div>
+        <div class="svc-name"><a href="/mulching/">Mulching</a></div>
+        <div class="svc-desc">We deliver mulch in any color you want, spread it, and rake it out to an even depth. It holds moisture and slows weeds. <a href="/mulching/">Mulching details →</a></div>
       </div>
       <div class="svc">
-        <div class="svc-name"><a href="hardscape/index.html">Hardscape</a></div>
-        <div class="svc-desc">We build retaining walls, garden walls, patios, small steps and walkways. Retaining walls and garden walls go up in manufactured block or natural stone, with drainage pipe at the base of every wall, gravel backfill behind it, and every block or stone leveled as we build. Each job is priced after a site visit. <a href="hardscape/index.html">Hardscape details →</a></div>
+        <div class="svc-name"><a href="/hardscape/">Hardscape</a></div>
+        <div class="svc-desc">We build retaining walls, garden walls, patios, small steps and walkways. Retaining walls and garden walls go up in manufactured block or natural stone, with drainage pipe at the base of every wall, gravel backfill behind it, and every block or stone leveled as we build. Each job is priced after a site visit. <a href="/hardscape/">Hardscape details →</a></div>
       </div>
         </div>
       </details>
@@ -308,7 +317,7 @@
       <p class="desc">Here's a retaining wall we rebuilt and some of our lawn care. The Gallery has more, with before and after photos labeled.</p>
     </div>
     <div class="work-preview">
-      <a class="work-preview-link" href="gallery/index.html#project-walls">
+      <a class="work-preview-link" href="/gallery/#project-walls">
       <figure>
       <div class="work-preview-image">
       <picture>
@@ -319,7 +328,7 @@
       <figcaption><h3>Retaining-wall rebuild</h3><p>View the project photos</p></figcaption>
       </figure>
       </a>
-      <a class="work-preview-link" href="gallery/index.html#project-lawns">
+      <a class="work-preview-link" href="/gallery/#project-lawns">
       <figure>
       <div class="work-preview-image">
     <picture>
@@ -331,7 +340,7 @@
       </figure>
       </a>
     </div>
-    <div class="work-action"><a class="btn" href="gallery/index.html">Explore the Gallery</a></div>
+    <div class="work-action"><a class="btn" href="/gallery/">Explore the Gallery</a></div>
   </section>
 
   <!-- ================= ABOUT ================= -->
@@ -343,7 +352,7 @@
       <div class="about-text">
         <h2 id="about-headline">Founded by <em>Marcus Dan</em> in 2023.</h2>
         <p>MD Mowing is a student-run North Shore business. My crew and I take care of yards in Lake Forest, Lake Bluff, Highland Park and the towns around them.</p>
-        <p><a class="link" href="about/index.html">More about me and the business <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p><a class="link" href="/about/">More about me and the business <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </div>
   </section>
@@ -359,9 +368,9 @@
         </div>
       </div>
       <div class="area-list">
-        <div class="area-item"><span class="area-town"><a href="lake-forest/index.html">Lake Forest</a></span><span class="area-zip">60045</span></div>
-        <div class="area-item"><span class="area-town"><a href="highland-park/index.html">Highland Park</a></span><span class="area-zip">60035</span></div>
-        <div class="area-item"><span class="area-town"><a href="lake-bluff/index.html">Lake Bluff</a></span><span class="area-zip">60044</span></div>
+        <div class="area-item"><span class="area-town"><a href="/lake-forest/">Lake Forest</a></span><span class="area-zip">60045</span></div>
+        <div class="area-item"><span class="area-town"><a href="/highland-park/">Highland Park</a></span><span class="area-zip">60035</span></div>
+        <div class="area-item"><span class="area-town"><a href="/lake-bluff/">Lake Bluff</a></span><span class="area-zip">60044</span></div>
         <div class="area-item"><span class="area-town">Libertyville</span><span class="area-zip">60048</span></div>
         <div class="area-item"><span class="area-town">Knollwood</span><span class="area-zip">60044</span></div>
         <div class="area-item"><span class="area-town">Deerfield</span><span class="area-zip">60015</span></div>
@@ -395,11 +404,11 @@
         </details>
         <details class="faq-item">
           <summary>Do you take on hardscape projects?</summary>
-          <p>Yes. We build retaining walls, garden walls, patios, small steps and walkways. We visit the property first, then give you one price for the whole job before any work starts. <a href="hardscape/index.html">More on hardscape</a>.</p>
+          <p>Yes. We build retaining walls, garden walls, patios, small steps and walkways. We visit the property first, then give you one price for the whole job before any work starts. <a href="/hardscape/">More on hardscape</a>.</p>
         </details>
         <details class="faq-item">
           <summary>How do I get a quote?</summary>
-          <p><a href="quote.html">Use the quote form</a>, email us, or call (847) 772-4803. We quote recurring work within 24 hours. Hardscape needs a site visit first.</p>
+          <p><a href="/quote/">Use the quote form</a>, email us, or call (847) 772-4803. We quote recurring work within 24 hours. Hardscape needs a site visit first.</p>
         </details>
         <details class="faq-item">
           <summary>Do recurring customers get better pricing?</summary>
@@ -432,7 +441,7 @@
       </div>
       <div class="contact-cta">
         <p>Request a quote online, or call and talk it through. We confirm availability before we book anything.</p>
-        <a class="btn btn-full" href="quote.html">Request a quote <span aria-hidden="true">→</span></a>
+        <a class="btn btn-full" href="/quote/">Request a quote <span aria-hidden="true">→</span></a>
         <p class="contact-cta-alt">Prefer to talk? <a href="tel:8477724803">Call (847) 772-4803</a> or <a href="mailto:marcusdan@mdmowing.net">email us</a>.</p>
       </div>
     </div>
@@ -450,41 +459,41 @@
         </div>
         <div class="foot-links">
           <div class="foot-col">
-            <h4>Contact</h4>
+            <h3>Contact</h3>
             <a href="tel:8477724803">(847) 772-4803</a>
             <a href="mailto:marcusdan@mdmowing.net">marcusdan@mdmowing.net</a>
-            <a href="quote.html">Request a quote</a>
-            <a href="gallery/index.html">Project gallery</a>
-            <a href="about/index.html">About Marcus</a>
+            <a href="/quote/">Request a quote</a>
+            <a href="/gallery/">Project gallery</a>
+            <a href="/about/">About Marcus</a>
             <a href="https://search.google.com/local/writereview?placeid=ChIJyXBzI4z6AwoRfhawZ0mHP1A" target="_blank" rel="noopener">Leave a Google review</a>
           </div>
           <div class="foot-col">
-            <h4>Service area</h4>
+            <h3>Service area</h3>
             <a href="#area">View our service area</a>
-            <a href="lake-forest/index.html">Lake Forest lawn care</a>
-            <a href="highland-park/index.html">Highland Park lawn care</a>
-            <a href="lake-bluff/index.html">Lake Bluff lawn care</a>
+            <a href="/lake-forest/">Lake Forest lawn care</a>
+            <a href="/highland-park/">Highland Park lawn care</a>
+            <a href="/lake-bluff/">Lake Bluff lawn care</a>
             <a href="#faq">Frequently asked questions</a>
             <details class="footer-locations">
             <summary>All 11 communities</summary>
-            <p><a href="lake-forest/index.html">Lake Forest</a></p>
-            <p><a href="highland-park/index.html">Highland Park</a></p>
-            <p><a href="lake-bluff/index.html">Lake Bluff</a></p>
+            <p><a href="/lake-forest/">Lake Forest</a></p>
+            <p><a href="/highland-park/">Highland Park</a></p>
+            <p><a href="/lake-bluff/">Lake Bluff</a></p>
             <p>Libertyville</p>
             <p>Deerfield</p>
             <p>Knollwood · North Chicago</p>
             <p>Highwood · Waukegan</p>
             <p>Green Oaks · Lincolnshire</p>
             </details>
-            <a href="lawn-care/index.html">Lawn care</a>
-            <a href="hardscape/index.html">Hardscape</a>
-            <a href="garden-bed-care/index.html">Garden bed care</a>
-            <a href="mulching/index.html">Mulching</a>
-            <a href="leaf-cleanup/index.html">Leaf cleanup</a>
-            <a href="snow-removal/index.html">Snow removal</a>
+            <a href="/lawn-care/">Lawn care</a>
+            <a href="/hardscape/">Hardscape</a>
+            <a href="/garden-bed-care/">Garden bed care</a>
+            <a href="/mulching/">Mulching</a>
+            <a href="/leaf-cleanup/">Leaf cleanup</a>
+            <a href="/snow-removal/">Snow removal</a>
           </div>
           <div class="foot-col">
-            <h4>Follow</h4>
+            <h3>Follow</h3>
             <a href="https://www.instagram.com/md.mowing" target="_blank" rel="noopener">Instagram</a>
             <a href="https://youtube.com/@mdmowng" target="_blank" rel="noopener">YouTube</a>
             <a href="https://www.tiktok.com/@md.mowing79" target="_blank" rel="noopener">TikTok</a>
@@ -492,7 +501,7 @@
         </div>
       </div>
       <div class="foot-bot">
-        <div>© <span id="year"></span> MD Mowing. All rights reserved. · <a href="privacy/index.html">Privacy policy</a> · <a href="cookies/index.html">Cookie policy</a></div>
+        <div>© <span id="year"></span> MD Mowing. All rights reserved. · <a href="/privacy/">Privacy policy</a> · <a href="/cookies/">Cookie policy</a></div>
         <div><em>Lake Forest, Illinois.</em></div>
       </div>
     </div>
@@ -546,7 +555,7 @@
   <script src="js/navigation.js" defer></script>
   <div class="quote-bar" role="region" aria-label="Quick contact">
     <a class="quote-bar-call" href="tel:8477724803">Call</a>
-    <a class="quote-bar-quote" href="quote.html">Get a quote</a>
+    <a class="quote-bar-quote" href="/quote/">Get a quote</a>
   </div>
 </body>
 </html>
